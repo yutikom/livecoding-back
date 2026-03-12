@@ -12,7 +12,11 @@ import { AwsAccount } from './aws-account.entity';
 @Entity('daily_costs')
 @Unique(['awsAccount', 'date', 'service'])
 @Index('idx_daily_costs_account_date', ['awsAccount', 'date'])
-@Index('idx_daily_costs_account_service_date', ['awsAccount', 'service', 'date'])
+@Index('idx_daily_costs_account_service_date', [
+  'awsAccount',
+  'service',
+  'date',
+])
 export class DailyCost {
   @PrimaryGeneratedColumn()
   id: number;
